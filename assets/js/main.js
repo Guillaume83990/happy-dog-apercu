@@ -367,6 +367,23 @@
     cartesVideo.forEach(function (c) { observateur.observe(c); });
   }
 
+  /* 30/11 (page Qui suis-je) : bande vidéo muette (vœux 2023 de Vanessa). Rien n'est téléchargé avant qu'on s'en approche ;
+     fichier léger sur téléphone ; elle joue quand elle est à l'écran, s'arrête sinon ; mouvement réduit : affiche + commandes, rien ne démarre seul */
+  var videosAuto = $$('[data-video-auto]');
+  if (videosAuto.length && 'IntersectionObserver' in window) {
+    var obsAuto = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) {
+          if (!v.getAttribute('src')) { v.src = window.matchMedia('(max-width: 900px)').matches ? v.getAttribute('data-src-tel') : v.getAttribute('data-src-ordi'); }
+          if (calme) { v.controls = true; return; }
+          if (e.intersectionRatio > 0.2) { var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; }); }
+        } else if (!v.paused) v.pause();
+      });
+    }, { rootMargin: '300px 0px', threshold: [0, 0.25] });
+    videosAuto.forEach(function (v) { obsAuto.observe(v); });
+  }
+
   /* ---------- Animations (GSAP, en local) ---------- */
   function animer() {
     if (calme || !window.gsap || !window.ScrollTrigger) return;
@@ -455,7 +472,7 @@
     if (frise) {
       var filF = $('.parcours__fil', frise); var etapes = $$('.parcours__etape', frise);
       var allumer = function () {
-        var basFil = filF.getBoundingClientRect().top + filF.getBoundingClientRect().height * (+gsap.getProperty(filF, 'scaleY') || 0);
+        var basFil = filF.getBoundingClientRect().bottom; /* 30/11 : la hauteur mesurée inclut déjà le scaleY (avant : compté deux fois, les étapes s'allumaient en retard sur le fil) */
         etapes.forEach(function (e) { e.classList.toggle('est-allumee', e.getBoundingClientRect().top + 14 <= basFil); });
       };
       if (filF) gsap.fromTo(filF, { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: frise, start: 'top 65%', end: 'bottom 65%', scrub: .5, onUpdate: allumer, onRefresh: allumer } }); /* la pointe du fil reste aux deux tiers de l'écran */
