@@ -1057,7 +1057,7 @@ html.lenis, html.lenis body { height: auto; }
 .methode__points { list-style: none; margin: 1.8em 0 0; padding: 0; }
 .methode__points li { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 18px 0; border-top: 1px solid var(--sable-2); }
 .methode__points li:last-child { border-bottom: 1px solid var(--sable-2); }
-.methode__points b { font: 400 1.25rem/1.3 var(--serif); color: var(--cuivre-texte); }
+.methode__points b { font: 600 1.25rem/1.3 var(--serif); color: var(--cuivre-texte); } /* 02/12 (Vanessa) : en gras, pour plus de relief */
 .methode__points span { color: var(--texte); }
 .etapes__photo img[src*="vanessa-port"] { object-position: 55% 50%; }
 /* 2 avis complets côte à côte */
@@ -1441,3 +1441,7 @@ html.lenis, html.lenis body { height: auto; }
 .pied__livre { margin: 1.1em 0 0; max-width: 300px; font: italic 400 1rem/1.5 var(--serif); }
 .pied .pied__livre a { color: var(--cuivre-clair); text-decoration: underline; text-decoration-color: rgba(227, 174, 120, .45); text-underline-offset: 3px; }
 .pied .pied__livre a:hover, .pied .pied__livre a:focus-visible { color: var(--creme); }
+/* 02/12 (Vanessa) : page Comportement, sa méthode en texte long (taille de lecture), lien vers son parcours, « Un trio inter-relié » en ocre */
+.methode__citation--longue { font: italic 400 clamp(1.12rem, 1.55vw, 1.32rem)/1.6 var(--serif); margin: 0; }
+.methode__lien { display: inline-flex; margin-top: 1.4em; }
+.methode__droite > .methode__trio { margin: 1.4em 0 1.6em; font: italic 400 clamp(1.05rem, 1.4vw, 1.2rem)/1.5 var(--serif); color: var(--cuivre); }
