@@ -388,6 +388,8 @@
      le bouton relance la vidéo au début avec la chanson (extrait de 23 s qui part directement sur la chanson, sans le son Spotify du début, fondu à la fin), un 2e clic la coupe.
      La chanson s'arrête aussi quand la vidéo se met en pause (on quitte la vidéo en faisant défiler). */
   $$('[data-video-son]').forEach(function (b) {
+    // 01/12 (correctif) : les 4 boutons de son des vidéos de l'accueil ont aussi data-video-son, mais VIDE (ils ont leur propre code plus haut) : on ne les touche pas
+    if (!b.getAttribute('data-video-son')) return;
     var video = b.parentNode.querySelector('video');
     var chanson = null;
     function etat(actif) {

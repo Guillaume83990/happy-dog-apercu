@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon espace · Happy Dog Saint-Tropez</title>
+<!-- 01/12/2026 : l'espace privé de Vanessa (option A, choisie par elle) : son pop-up « Et vous ? », ses réponses, ses tirages, ses réglages.
+     Jamais indexé (noindex ici + X-Robots-Tag dans le .htaccess), hors du sitemap. Tout le texte des visiteurs est affiché en texte brut (espace.js). -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/svg+xml" href="/happy-dog-apercu/assets/img/favicon.svg">
+<link rel="stylesheet" href="/happy-dog-apercu/assets/css/style.css">
+<link rel="stylesheet" href="/happy-dog-apercu/assets/css/espace.css">
+</head>
+<body class="espace">
+<header class="esp-entete">
+  <a class="esp-entete__logo" href="/happy-dog-apercu/"><img src="/happy-dog-apercu/assets/img/logo-happy-dog.svg" width="150" height="56" alt="Happy Dog Saint-Tropez, retour au site"></a>
+  <p class="esp-entete__titre">Mon espace</p>
+  <button type="button" class="esp-lien" data-deconnexion hidden>Se déconnecter</button>
+</header>
+
+<p class="esp-demo" data-demo hidden>Démonstration : rien n'est enregistré et les réponses sont fictives. Mot de passe de démonstration&nbsp;: <strong>happydog</strong></p>
+
+<main class="esp-main">
+
+  <!-- 1. Connexion -->
+  <section class="esp-connexion" data-ecran="connexion" aria-labelledby="titre-connexion">
+    <h1 id="titre-connexion">Bonjour Vanessa</h1>
+    <p class="esp-intro">Votre espace privé pour gérer le pop-up «&nbsp;Et vous&nbsp;?&nbsp;» de votre site, lire vos réponses et faire vos tirages au sort.</p>
+    <form class="esp-carte" id="form-connexion" data-valider novalidate>
+      <div class="fg">
+        <label for="mdp">Mot de passe</label>
+        <input id="mdp" name="mdp" type="password" autocomplete="current-password" required maxlength="200" data-message-requis="Entrez votre mot de passe.">
+      </div>
+      <button type="submit" class="bouton bouton--cuivre esp-bouton-large">Entrer</button>
+      <p class="esp-message" data-message="connexion" role="alert"></p>
+      <button type="button" class="esp-lien esp-oubli-lien" data-vers-oubli>Mot de passe oublié&nbsp;?</button>
+    </form>
+  </section>
+
+  <!-- 1 bis. Mot de passe oublié (01/12) : un code par e-mail, puis un nouveau mot de passe -->
+  <section class="esp-connexion" data-ecran="oubli" hidden aria-labelledby="titre-oubli">
+    <button type="button" class="esp-lien esp-retour" data-vers-connexion>← Retour</button>
+    <h1 id="titre-oubli">Mot de passe oublié</h1>
+    <div class="esp-carte">
+      <p><strong>1.</strong> Recevez un code à 6 chiffres sur votre adresse e-mail.</p>
+      <button type="button" class="bouton bouton--cuivre esp-bouton-large" data-envoyer-code>Recevoir mon code par e-mail</button>
+      <p class="esp-message" data-message="oubli-code" role="status" aria-live="polite"></p>
+    </div>
+    <form class="esp-carte" id="form-oubli" data-valider novalidate>
+      <p><strong>2.</strong> Entrez le code et choisissez votre nouveau mot de passe.</p>
+      <div class="fg">
+        <label for="o-code">Code reçu par e-mail</label>
+        <input id="o-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" required maxlength="7" data-message-requis="Entrez le code reçu par e-mail.">
+      </div>
+      <div class="fg">
+        <label for="o-nouveau">Nouveau mot de passe (10 caractères au moins)</label>
+        <input id="o-nouveau" name="nouveau" type="password" autocomplete="new-password" required minlength="10" maxlength="200" data-message-invalide="10 caractères au moins.">
+      </div>
+      <div class="fg">
+        <label for="o-confirmation">Retapez le nouveau mot de passe</label>
+        <input id="o-confirmation" name="confirmation" type="password" autocomplete="new-password" required minlength="10" maxlength="200">
+      </div>
+      <button type="submit" class="bouton bouton--cuivre esp-bouton-large">Enregistrer mon nouveau mot de passe</button>
+      <p class="esp-message" data-message="oubli" role="alert"></p>
+    </form>
+    <p class="esp-aide">Pas d'e-mail après quelques minutes&nbsp;? Regardez dans vos courriers indésirables, ou écrivez à Guillaume (Sud Web Project).</p>
+  </section>
+
+  <!-- 2. L'espace -->
+  <section class="esp-tableau" data-ecran="espace" hidden aria-label="Mon espace">
+    <nav class="esp-onglets" aria-label="Rubriques">
+      <button type="button" class="esp-onglet" data-onglet-bouton="popups" aria-pressed="true">Mes pop-ups</button>
+      <button type="button" class="esp-onglet" data-onglet-bouton="reponses" aria-pressed="false">Mes réponses <span class="esp-pastille" data-nb-reponses></span></button>
+      <button type="button" class="esp-onglet" data-onglet-bouton="reglages" aria-pressed="false">Réglages</button>
+    </nav>
+    <p class="esp-message esp-message--global" data-message="global" role="status" aria-live="polite"></p>
+
+    <div class="esp-onglet-contenu" data-onglet="popups">
+      <div class="esp-jour" data-jour></div>
+      <button type="button" class="bouton bouton--cuivre" data-nouveau>+ Nouveau pop-up</button>
+      <ul class="esp-liste" data-liste-popups></ul>
+      <p class="esp-aide">Si plusieurs pop-ups sont affichés aux mêmes dates, c'est celui le plus haut dans cette liste qui apparaît sur le site. Un changement se voit sur le site en 1 minute au plus.</p>
+    </div>
+
+    <div class="esp-onglet-contenu" data-onglet="reponses" hidden>
+      <div class="esp-filtres">
+        <div class="fg">
+          <label for="filtre-popup">Pop-up</label>
+          <select id="filtre-popup" data-filtre></select>
+        </div>
+        <button type="button" class="bouton bouton--contour-clair" data-exporter>Télécharger (Excel)</button>
+      </div>
+      <p class="esp-compte" data-compte></p>
+      <ul class="esp-liste" data-liste-reponses></ul>
+      <p class="esp-aide">Vos contacts sont à vous : ne les partagez jamais. Si quelqu'un vous demande d'effacer ses données, utilisez «&nbsp;Effacer ce contact&nbsp;». Ne gardez pas un contact plus de 3 ans sans nouvelles.</p>
+    </div>
+
+    <div class="esp-onglet-contenu" data-onglet="reglages" hidden>
+      <form class="esp-carte" id="form-reglages" data-valider novalidate>
+        <h2>Vos réponses</h2>
+        <div class="fg fg--case">
+          <input id="r-alerte" name="alerte" type="checkbox">
+          <label for="r-alerte">Recevoir un e-mail à chaque réponse</label>
+        </div>
+        <div class="fg">
+          <label for="r-adresse">Adresse qui reçoit les e-mails</label>
+          <input id="r-adresse" name="adresse" type="email" maxlength="120" autocomplete="email">
+        </div>
+        <div class="fg fg--case">
+          <input id="r-whatsapp" name="whatsapp" type="checkbox">
+          <label for="r-whatsapp">Après sa réponse, WhatsApp s'ouvre chez le visiteur avec son message prêt : il vous l'envoie en un geste</label>
+        </div>
+        <button type="submit" class="bouton bouton--cuivre">Enregistrer</button>
+        <p class="esp-message" data-message="reglages" role="status"></p>
+      </form>
+
+      <form class="esp-carte" id="form-motdepasse" data-valider novalidate>
+        <h2>Changer de mot de passe</h2>
+        <div class="fg">
+          <label for="m-actuel">Mot de passe actuel</label>
+          <input id="m-actuel" name="actuel" type="password" autocomplete="current-password" required maxlength="200">
+        </div>
+        <div class="fg">
+          <label for="m-nouveau">Nouveau mot de passe (10 caractères au moins)</label>
+          <input id="m-nouveau" name="nouveau" type="password" autocomplete="new-password" required minlength="10" maxlength="200" data-message-invalide="10 caractères au moins.">
+        </div>
+        <div class="fg">
+          <label for="m-confirmation">Retapez le nouveau mot de passe</label>
+          <input id="m-confirmation" name="confirmation" type="password" autocomplete="new-password" required minlength="10" maxlength="200">
+        </div>
+        <button type="submit" class="bouton bouton--contour-clair">Changer le mot de passe</button>
+        <p class="esp-message" data-message="motdepasse" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- 3. Créer ou modifier un pop-up -->
+  <section class="esp-editeur" data-ecran="editeur" hidden aria-labelledby="titre-editeur">
+    <button type="button" class="esp-lien esp-retour" data-annuler>← Retour à mes pop-ups</button>
+    <h1 id="titre-editeur" data-titre-editeur>Nouveau pop-up</h1>
+    <div class="esp-editeur__grille">
+      <form class="esp-carte" id="form-popup" data-valider novalidate>
+        <fieldset class="esp-types">
+          <legend>Que voulez-vous proposer&nbsp;?</legend>
+          <label class="esp-type"><input type="radio" name="type" value="question" checked><span><strong>Une question</strong> Avec des choix de réponse</span></label>
+          <label class="esp-type"><input type="radio" name="type" value="jeu"><span><strong>Un jeu concours</strong> Tirage au sort parmi les participants</span></label>
+          <label class="esp-type"><input type="radio" name="type" value="offre"><span><strong>Une offre du moment</strong> Un texte court et une date de fin</span></label>
+        </fieldset>
+
+        <div class="fg">
+          <label for="p-nom">Nom, pour vous</label>
+          <input id="p-nom" name="nom" type="text" required maxlength="80" data-message-requis="Donnez un nom à ce pop-up (il n'apparaît pas sur le site).">
+          <p class="esp-indice">Il n'apparaît pas sur le site. Exemple : «&nbsp;Jeu de Noël 2026&nbsp;»</p>
+        </div>
+        <div class="fg">
+          <label for="p-titre" data-libelle-titre>La question</label>
+          <input id="p-titre" name="titre" type="text" required maxlength="200" data-message-requis="Ce champ est à compléter.">
+        </div>
+        <div class="fg">
+          <label for="p-texte" data-libelle-texte>Petit texte (facultatif)</label>
+          <textarea id="p-texte" name="texte" rows="3" maxlength="400"></textarea>
+        </div>
+
+        <fieldset class="esp-choix" data-bloc-choix>
+          <legend>Les choix de réponse (6 au plus)</legend>
+          <div class="esp-choix__liste" data-choix="fr"></div>
+          <div class="fg fg--case">
+            <input id="p-autre" name="autre" type="checkbox">
+            <label for="p-autre">Proposer «&nbsp;Autre&nbsp;» (le visiteur écrit sa réponse en quelques mots)</label>
+          </div>
+        </fieldset>
+        <p class="esp-message" data-message="choix" role="alert"></p>
+
+        <div class="fg" data-bloc-jeu hidden>
+          <label for="p-bonne">Bonne réponse (facultatif)</label>
+          <input id="p-bonne" name="bonne" type="text" maxlength="60">
+          <p class="esp-indice">Si vous l'écrivez, le tirage au sort ne retient que les bonnes réponses, comme le dit le règlement.</p>
+        </div>
+
+        <div class="esp-dates">
+          <div class="fg">
+            <label for="p-debut">À partir du</label>
+            <input id="p-debut" name="debut" type="date">
+            <p class="esp-indice">Vide = dès maintenant</p>
+          </div>
+          <div class="fg">
+            <label for="p-fin">Jusqu'au</label>
+            <input id="p-fin" name="fin" type="date">
+            <p class="esp-indice">Vide = sans limite</p>
+          </div>
+          <div class="fg" data-bloc-jeu hidden>
+            <label for="p-annonce">Gagnant annoncé le</label>
+            <input id="p-annonce" name="annonce" type="date">
+            <p class="esp-indice">Sur votre Instagram</p>
+          </div>
+        </div>
+
+        <details class="esp-plus">
+          <summary>Le bouton et le petit titre (facultatif)</summary>
+          <div class="fg">
+            <label for="p-bouton">Texte du bouton en haut du site</label>
+            <input id="p-bouton" name="bouton" type="text" maxlength="30" data-placeholder-bouton>
+          </div>
+          <div class="fg">
+            <label for="p-surtitre">Petit titre au-dessus de la question</label>
+            <input id="p-surtitre" name="surtitre" type="text" maxlength="60" placeholder="Exemple : La question du mois">
+          </div>
+        </details>
+
+        <details class="esp-plus" data-details-en>
+          <summary>Version anglaise (facultatif)</summary>
+          <p class="esp-indice">Sans question en anglais, le pop-up n'apparaît pas sur le site anglais.</p>
+          <div class="fg">
+            <label for="e-titre" data-libelle-titre-en>Question in English</label>
+            <input id="e-titre" name="en_titre" type="text" maxlength="200" lang="en">
+          </div>
+          <div class="fg">
+            <label for="e-texte">Texte en anglais</label>
+            <textarea id="e-texte" name="en_texte" rows="3" maxlength="400" lang="en"></textarea>
+          </div>
+          <fieldset class="esp-choix" data-bloc-choix>
+            <legend>Choix en anglais</legend>
+            <div class="esp-choix__liste" data-choix="en"></div>
+          </fieldset>
+          <div class="fg">
+            <label for="e-bouton">Bouton en anglais</label>
+            <input id="e-bouton" name="en_bouton" type="text" maxlength="30" lang="en" data-placeholder-bouton-en>
+          </div>
+          <div class="fg">
+            <label for="e-surtitre">Petit titre en anglais</label>
+            <input id="e-surtitre" name="en_surtitre" type="text" maxlength="60" lang="en">
+          </div>
+        </details>
+
+        <div class="fg fg--case esp-afficher">
+          <input id="p-affiche" name="affiche" type="checkbox" checked>
+          <label for="p-affiche"><strong>Afficher sur mon site</strong> (aux dates choisies)</label>
+        </div>
+
+        <div class="esp-actions">
+          <button type="submit" class="bouton bouton--cuivre">Enregistrer</button>
+          <button type="button" class="bouton bouton--contour-clair" data-annuler>Annuler</button>
+        </div>
+        <p class="esp-message" data-message="editeur" role="alert"></p>
+      </form>
+
+      <aside class="esp-apercu" aria-label="Aperçu du pop-up">
+        <p class="esp-apercu__legende">Aperçu sur votre site</p>
+        <span class="esp-apercu__bouton" data-ap-bouton>Et vous ?</span>
+        <div class="esp-apercu__fenetre">
+          <p class="surtitre" data-ap-surtitre></p>
+          <p class="esp-apercu__titre" data-ap-titre>Votre question…</p>
+          <p class="esp-apercu__texte" data-ap-texte></p>
+          <ul class="esp-apercu__choix" data-ap-choix></ul>
+          <p class="esp-apercu__dates" data-ap-dates></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Résultat d'un tirage -->
+  <div class="esp-voile" data-voile hidden>
+    <div class="esp-carte esp-tirage" role="dialog" aria-modal="true" aria-labelledby="titre-tirage">
+      <p class="surtitre">Tirage au sort</p>
+      <h2 id="titre-tirage" data-tirage-titre></h2>
+      <p data-tirage-detail></p>
+      <p class="esp-aide">Le tirage est gardé dans vos tirages. Prévenez le gagnant et demandez-lui son accord pour citer son prénom avant de l'annoncer sur Instagram.</p>
+      <button type="button" class="bouton bouton--cuivre" data-fermer-tirage>J'ai noté</button>
+    </div>
+  </div>
+</main>
+
+<script src="/happy-dog-apercu/assets/js/validation-formulaire.js" defer></script>
+<script src="/happy-dog-apercu/assets/js/espace.js" defer></script>
+<script>
+(function(){
+  var faites=["/happy-dog-apercu/","/happy-dog-apercu/en/","/happy-dog-apercu/conferences-livre-nos-chiens-ces-heros/","/happy-dog-apercu/en/talks-and-book/","/happy-dog-apercu/education-reeducation-chien-saint-tropez/","/happy-dog-apercu/en/dog-training-retraining-saint-tropez/","/happy-dog-apercu/education-chiot-saint-tropez/","/happy-dog-apercu/en/puppy-training-saint-tropez/","/happy-dog-apercu/comportementaliste-canin-saint-tropez/","/happy-dog-apercu/en/dog-behaviourist-saint-tropez/","/happy-dog-apercu/balade-garde-chien-domicile-saint-tropez/","/happy-dog-apercu/en/dog-walking-home-dog-sitting/","/happy-dog-apercu/coaching-canin-visio/","/happy-dog-apercu/en/online-dog-behaviour-consultation/","/happy-dog-apercu/vanessa-educateur-comportementaliste-canin/","/happy-dog-apercu/en/about-vanessa/","/happy-dog-apercu/educateur-canin-golfe-saint-tropez/","/happy-dog-apercu/en/dog-trainer-french-riviera/","/happy-dog-apercu/mentions-legales/","/happy-dog-apercu/en/legal-notice/","/happy-dog-apercu/confidentialite/","/happy-dog-apercu/en/privacy/","/happy-dog-apercu/reglement-jeux-concours/","/happy-dog-apercu/en/giveaway-rules/","/happy-dog-apercu/espace/"];
+  var en=document.documentElement.lang==='en';
+  var bulle;
+  function annoncer(){
+    if(!bulle){bulle=document.createElement('div');bulle.setAttribute('role','status');
+      bulle.style.cssText='position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:10000;background:#2e1b13;color:#f4ead8;font:500 14px/1.4 system-ui,sans-serif;padding:12px 18px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:88vw;text-align:center;transition:opacity .3s';
+      document.body.appendChild(bulle);}
+    bulle.textContent=en?'This page is not part of this first draft yet.':'Cette page ne fait pas encore partie de cette première ébauche.';
+    bulle.style.opacity='1';clearTimeout(bulle._t);bulle._t=setTimeout(function(){bulle.style.opacity='0';},2600);
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    var u=new URL(a.href,location.href);
+    if(u.origin!==location.origin||u.hash&&u.pathname===location.pathname)return;
+    if(faites.indexOf(u.pathname)===-1){e.preventDefault();annoncer();}
+  },true);
+})();
+</script>
+</body>
+</html>
