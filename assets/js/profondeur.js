@@ -118,7 +118,8 @@
 
   /* ---------- Sections sombres : le contenu glisse un peu moins vite que la page ---------- */
   if (grandEcran) {
-    [['.sujets__liste', '.sujets'], ['.question__titre', '.question'], ['.livre__texte', '.livre']].forEach(function (p) {
+    // 01/12 (Vanessa) : le surtitre « Faisons connaissance » glisse AVEC le titre, sinon le titre lui montait dessus en fin de course (collé sur son MacBook)
+    [['.sujets__liste', '.sujets'], ['.question .surtitre, .question__titre', '.question'], ['.livre__texte', '.livre']].forEach(function (p) {
       if (!$(p[0])) return;
       gsap.fromTo(p[0], { y: 50 }, { y: -50, ease: 'none', scrollTrigger: { trigger: p[1], start: 'top bottom', end: 'bottom top', scrub: true } });
     });

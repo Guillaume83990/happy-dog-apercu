@@ -730,7 +730,7 @@ html.lenis, html.lenis body { height: auto; }
 .question__titre { color: var(--espresso); }
 .question__titre em { color: var(--cuivre); }
 .question__intro { color: var(--texte); }
-.question .surtitre { font-size: .95rem; margin-bottom: 1.1em; } /* 27/11 (Vanessa) : « M'inviter » trop petit ; même taille sur toutes les pages */
+.question .surtitre { font-size: .95rem; margin-bottom: clamp(28px, 2.6vw, 42px); } /* 01/12 (Vanessa) : plus d'air sous « Faisons connaissance », collé sur son MacBook */ /* 27/11 (Vanessa) : « M'inviter » trop petit ; même taille sur toutes les pages */
 
 /* Pied de page : prune, comme le bandeau de son flyer (son logo y reste) */
 .pied { background: var(--espresso); color: rgba(250, 248, 242, .78); }
@@ -1219,7 +1219,7 @@ html.lenis, html.lenis body { height: auto; }
 .atouts__accompagnants { max-width: 820px; margin: clamp(26px, 3vw, 36px) 0 0; font: italic 400 clamp(1.02rem, 1.4vw, 1.18rem)/1.6 var(--serif); color: var(--espresso); }
 
 /* ===== 21/11 · Page Qui suis-je ===== */
-.ouverture--qui .ouverture__photo img { object-position: 50% 42%; }
+.ouverture--qui .ouverture__photo img { object-position: 50% 18%; } /* 01/12 : photo « bisous », toute sa chevelure et le baiser */
 @media (max-width: 900px) { .ouverture--qui .ouverture__photo img { object-position: 50% 40%; } }
 .lecture--village { background: var(--sable); border-top: 0; }
 
@@ -1335,7 +1335,7 @@ html.lenis, html.lenis body { height: auto; }
 /* 30/11 (Vanessa) : Qui suis-je, « Ma vision » : citation en ocre, sa phrase « couteau suisse » en dessous, plus petite, en noir ;
    à droite « Mes meilleurs alliés et mon armée derrière moi » + les pastilles de son parcours (mêmes que Coach en visio) */
 .methode__citation--ocre { color: var(--cuivre); }
-.methode__sous { margin: 1.3em 0 0; max-width: 520px; font: 400 clamp(1rem, 1.25vw, 1.1rem)/1.7 var(--sans); color: #2E1B13; }
+.methode__sous { margin: 1.3em 0 0; max-width: 520px; font: 300 clamp(15px, 1.05vw, 17px)/1.75 var(--sans); color: var(--texte); } /* 01/12 (Vanessa) : même typographie que le texte courant (Samba, Bahia), plus fin et moins foncé */
 .methode__allies { margin: .2em 0 1.1em; font: 400 clamp(1.45rem, 2.2vw, 1.9rem)/1.25 var(--serif); color: var(--espresso); }
 .seances--allies { max-width: none; margin: 0; padding: 0; }
 .seances--allies .atouts__accompagnants { margin-top: clamp(22px, 2.6vw, 30px); font-size: clamp(.98rem, 1.25vw, 1.08rem); }
@@ -1421,3 +1421,23 @@ html.lenis, html.lenis body { height: auto; }
 .cartes--alignees .carte:nth-child(4n+4) p { color: #4A3A35; }
 .cartes--alignees .carte:nth-child(4n+4) .carte__num,
 .cartes--alignees .carte:nth-child(4n+4) .carte__citation { color: #6E421B; }
+
+/* 01/12 (Vanessa) : bouton « Écouter avec la chanson » sur la vidéo des vœux (page Qui suis-je) */
+.pause__video { position: relative; }
+.video-son { position: absolute; left: 50%; transform: translateX(-50%); top: clamp(12px, 2vw, 24px); white-space: nowrap; /* 01/12 (Guillaume) : en haut de la vidéo, centré (le cadre s'ouvre par les côtés au défilement, à gauche il était rogné) */ z-index: 2; cursor: pointer;
+  font: 500 .72rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: #FAF8F2;
+  background: rgba(46, 27, 19, .62); border: 1px solid rgba(227, 174, 120, .7); border-radius: 999px; padding: 11px 18px;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: background .3s, color .3s; }
+.video-son:hover, .video-son:focus-visible { background: rgba(46, 27, 19, .82); }
+.video-son[aria-pressed="true"] { background: #E3AE78; color: #46302F; border-color: #E3AE78; }
+@media (max-width: 900px) { .video-son { font-size: .66rem; padding: 10px 14px; letter-spacing: .12em; } }
+.credit-photo a { color: inherit; text-decoration: underline; text-underline-offset: 2px; text-decoration-color: rgba(181, 121, 63, .6); } /* 01/12 : lien du crédit musique */
+.credit-photo a:hover, .credit-photo a:focus-visible { color: var(--espresso); }
+/* 01/12 (Vanessa) : Qui suis-je, « Ma vision » : les accompagnants et les rêves espacés, avec la même typographie (Lora italique, même taille, même couleur) ; de l'air avant le lien */
+.methode--allies .methode__droite > .methode__reve { margin: clamp(30px, 3.2vw, 42px) 0 clamp(26px, 2.8vw, 36px); font: italic 400 clamp(.98rem, 1.25vw, 1.08rem)/1.6 var(--serif); color: var(--cuivre); } /* 01/12 (Vanessa) : les rêves en ocre */ /* même taille que les accompagnants (.seances--allies) */
+/* 01/12 (Vanessa) : « Une slasheuse » en gras dans la FAQ : 500 (la plus épaisse des Poppins en local) et brun des titres, sinon le gras ne se voit pas sur le texte fin */
+.faq__item p strong { font-weight: 500; color: var(--espresso); }
+/* 01/12 (Vanessa) : dans tous les pieds de page, le livre offert pour chaque client recommandé, en ocre */
+.pied__livre { margin: 1.1em 0 0; max-width: 300px; font: italic 400 1rem/1.5 var(--serif); }
+.pied .pied__livre a { color: var(--cuivre-clair); text-decoration: underline; text-decoration-color: rgba(227, 174, 120, .45); text-underline-offset: 3px; }
+.pied .pied__livre a:hover, .pied .pied__livre a:focus-visible { color: var(--creme); }

@@ -384,6 +384,36 @@
     videosAuto.forEach(function (v) { obsAuto.observe(v); });
   }
 
+  /* 01/12 (Vanessa) : « Je veux un chien » (Alexis HK) sur la vidéo des vœux. Un son ne peut pas démarrer seul :
+     le bouton relance la vidéo au début avec la chanson (extrait de 23 s qui part directement sur la chanson, sans le son Spotify du début, fondu à la fin), un 2e clic la coupe.
+     La chanson s'arrête aussi quand la vidéo se met en pause (on quitte la vidéo en faisant défiler). */
+  $$('[data-video-son]').forEach(function (b) {
+    var video = b.parentNode.querySelector('video');
+    var chanson = null;
+    function etat(actif) {
+      b.setAttribute('aria-pressed', actif ? 'true' : 'false');
+      b.textContent = b.getAttribute(actif ? 'data-libelle-actif' : 'data-libelle');
+    }
+    function couper() { if (chanson && !chanson.paused) chanson.pause(); etat(false); }
+    b.addEventListener('click', function () {
+      if (chanson && !chanson.paused) { couper(); return; }
+      if (!chanson) {
+        chanson = new Audio(b.getAttribute('data-video-son'));
+        chanson.addEventListener('ended', function () { etat(false); });
+      }
+      if (video) {
+        if (!video.getAttribute('src')) video.src = window.matchMedia('(max-width: 900px)').matches ? video.getAttribute('data-src-tel') : video.getAttribute('data-src-ordi');
+        try { video.currentTime = 0; } catch (e) { /* pas encore chargée */ }
+        var pv = video.play(); if (pv && pv.catch) pv.catch(function () {});
+      }
+      chanson.currentTime = 0;
+      var pc = chanson.play();
+      etat(true);
+      if (pc && pc.catch) pc.catch(function () { etat(false); });
+    });
+    if (video) video.addEventListener('pause', couper);
+  });
+
   /* ---------- Animations (GSAP, en local) ---------- */
   function animer() {
     if (calme || !window.gsap || !window.ScrollTrigger) return;
