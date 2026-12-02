@@ -1445,3 +1445,5 @@ html.lenis, html.lenis body { height: auto; }
 .methode__citation--longue { font: italic 400 clamp(1.12rem, 1.55vw, 1.32rem)/1.6 var(--serif); margin: 0; }
 .methode__lien { display: inline-flex; margin-top: 1.4em; }
 .methode__droite > .methode__trio { margin: 1.4em 0 1.6em; font: italic 400 clamp(1.05rem, 1.4vw, 1.2rem)/1.5 var(--serif); color: var(--cuivre); }
+/* 02/12 (Vanessa) : « En résumé… » de la slasheuse en ocre (teinte ocre lisible, contraste AA sur le fond crème) */
+.faq__item p.faq__resume { color: var(--cuivre-texte); font-style: italic; }
