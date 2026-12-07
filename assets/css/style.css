@@ -1219,8 +1219,8 @@ html.lenis, html.lenis body { height: auto; }
 .atouts__accompagnants { max-width: 820px; margin: clamp(26px, 3vw, 36px) 0 0; font: italic 400 clamp(1.02rem, 1.4vw, 1.18rem)/1.6 var(--serif); color: var(--espresso); }
 
 /* ===== 21/11 · Page Qui suis-je ===== */
-.ouverture--qui .ouverture__photo img { object-position: 50% 18%; } /* 01/12 : photo « bisous », toute sa chevelure et le baiser */
-@media (max-width: 900px) { .ouverture--qui .ouverture__photo img { object-position: 50% 40%; } }
+.ouverture--qui .ouverture__photo img { object-position: 50% 42%; } /* 07/12 : photo moto, Vanessa et Bahia face à face au centre, le clocher gardé */
+@media (max-width: 900px) { .ouverture--qui .ouverture__photo img { object-position: 45% 66%; } } /* 07/12 : moto, Vanessa et Bahia au-dessus du fondu, clocher gardé */
 .lecture--village { background: var(--sable); border-top: 0; }
 
 /* Mon parcours : une frise verticale, le fil cuivre se trace et chaque étape s'éclaire quand il l'atteint */
