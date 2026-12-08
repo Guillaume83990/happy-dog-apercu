@@ -1219,8 +1219,8 @@ html.lenis, html.lenis body { height: auto; }
 .atouts__accompagnants { max-width: 820px; margin: clamp(26px, 3vw, 36px) 0 0; font: italic 400 clamp(1.02rem, 1.4vw, 1.18rem)/1.6 var(--serif); color: var(--espresso); }
 
 /* ===== 21/11 · Page Qui suis-je ===== */
-.ouverture--qui .ouverture__photo img { object-position: 50% 42%; } /* 07/12 : photo moto, Vanessa et Bahia face à face au centre, le clocher gardé */
-@media (max-width: 900px) { .ouverture--qui .ouverture__photo img { object-position: 45% 66%; } } /* 07/12 : moto, Vanessa et Bahia au-dessus du fondu, clocher gardé */
+.ouverture--qui .ouverture__photo img { object-position: 50% 18%; } /* 01/12 : photo « bisous », toute sa chevelure et le baiser */
+@media (max-width: 900px) { .ouverture--qui .ouverture__photo img { object-position: 50% 40%; } }
 .lecture--village { background: var(--sable); border-top: 0; }
 
 /* Mon parcours : une frise verticale, le fil cuivre se trace et chaque étape s'éclaire quand il l'atteint */
@@ -1257,8 +1257,8 @@ html.lenis, html.lenis body { height: auto; }
 .methode__reve { margin: 1.8em 0 1em; font: italic 400 clamp(1.15rem, 1.7vw, 1.35rem)/1.45 var(--serif); color: var(--espresso); }
 
 /* ===== 21/11 · Page Où j'interviens ===== */
-.ouverture--zones .ouverture__photo img { object-position: 38% 45%; }
-@media (max-width: 900px) { .ouverture--zones .ouverture__photo img { object-position: 36% 40%; } }
+.ouverture--zones .ouverture__photo img { object-position: 50% 42%; } /* 08/12 : photo moto, Vanessa et Bahia face à face, le clocher gardé */
+@media (max-width: 900px) { .ouverture--zones .ouverture__photo img { object-position: 45% 66%; } } /* 08/12 : moto, au-dessus du fondu du titre */
 
 /* Les 12 communes : index à gauche (collant, la commune lue s'allume), un paragraphe par commune à droite */
 .communes { padding: clamp(90px, 12vw, 150px) 0; }
