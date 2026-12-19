@@ -1447,3 +1447,10 @@ html.lenis, html.lenis body { height: auto; }
 .methode__droite > .methode__trio { margin: 1.4em 0 1.6em; font: italic 400 clamp(1.05rem, 1.4vw, 1.2rem)/1.5 var(--serif); color: var(--cuivre); }
 /* 02/12 (Vanessa) : « En résumé… » de la slasheuse en ocre (teinte ocre lisible, contraste AA sur le fond crème) */
 .faq__item p.faq__resume { color: var(--cuivre-texte); font-style: italic; }
+
+/* 19/12 (Vanessa) : bloc « Mon parcours » de l'accueil, pour rassurer dès la première page */
+.methode--confiance .methode__points { margin-top: 0; }
+.methode--confiance .methode__points li { grid-template-columns: 190px 1fr; }
+.methode--confiance .methode__lien { display: inline-block; margin-top: 1.6em; }
+@media (min-width: 901px) { .methode--confiance .methode__gauche { position: sticky; top: calc(var(--entete-h) + 40px); } }
+@media (max-width: 900px) { .methode--confiance .methode__points li { grid-template-columns: 1fr; } }
